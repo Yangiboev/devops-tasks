@@ -1,0 +1,22 @@
+# Paste these two blocks into k8s/deployment.yaml, inside the container spec,
+# at the SAME indentation level as the existing `ports:` key.
+#
+#       containers:
+#         - name: web
+#           image: devops-lab:v1
+#           ports:
+#             - containerPort: 8080
+#           <-- add below here -->
+
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 2
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
